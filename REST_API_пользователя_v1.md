@@ -1,8 +1,13 @@
-# Версия 1.
-API для пользователя.
-Пользователь - может совершать только GET запросы.
-Список запросов:
-1. https://statrix.com/API/V1/INFO/SITES - вывод списка сайтов
-2. https://statrix.com/API/V1/INFO/PERSONS - вывод списка персон
-3. https://statrix.com/API/V1/STATS/[САЙТ] - вывод статистики по всем персонам, по выбранному сайту ( общая статистика )
-4. https://statrix.com/API/V1/STATS/[САЙТ]/DATE_FROM/[Дата в миллисекудах]/DATE_TO/[Дата в миллисекудах]/PERSONS/[ID персоны]
+# Пользователь:
+
+## GET:
+/api/v1/info/sx_user/123 - страница пользователя
+/api/v1/info/sx_user/123/stats - статистика (все данные)
+/api/v1/info/sx_user/123/sx_sites - список сайтов
+/api/v1/info/sx_user/123/sx_persons - список персон
+## POST:
+/api/v1/sx_user - новый пользователь
+## PUT:
+/api/v1/sx_user/123 - изменение данных о пользователе (если захотел стать админом, то после - редирект на /api/v1/info/admin/123)
+## DELETE:
+/api/v1/sx_user/123 - удаление пользователя
